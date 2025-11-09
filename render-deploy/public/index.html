@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlinkGo - Play with Friends</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Login Screen -->
+        <div id="loginScreen" class="screen active">
+            <div class="login-container">
+                <div class="logo">
+                    <h1>PlinkGo</h1>
+                    <p>Drop, bounce, win with friends</p>
+                </div>
+                <form id="loginForm" class="login-form">
+                    <div class="input-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" placeholder="Enter username" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" placeholder="Enter password" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Login / Register</button>
+                    <p class="login-hint">New users will be automatically registered</p>
+                </form>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="gameScreen" class="screen">
+            <header class="header">
+                <div class="header-left">
+                    <h2>PlinkGo</h2>
+                </div>
+                <div class="header-right">
+                    <button id="themeToggle" class="theme-btn" title="Toggle Day/Night">☀️</button>
+                    <button id="muteButton" class="mute-btn" title="Toggle Sound">🔊</button>
+                    <div class="balance">
+                        <span class="balance-label">Balance</span>
+                        <span id="balance" class="balance-amount">$1,000.00</span>
+                    </div>
+                    <div class="user-info">
+                        <span id="userName"></span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="main-content">
+                <div class="game-section">
+                    <div class="bet-controls">
+                        <div class="bet-input-group">
+                            <label>Bet Amount</label>
+                            <div class="bet-input-container">
+                                <span class="currency">$</span>
+                                <input type="number" id="betAmount" value="10" min="1" step="1">
+                            </div>
+                        </div>
+                        <button id="dropBall" class="btn-primary drop-btn">Drop Ball</button>
+                        <div class="balls-info">
+                            <span id="activeBalls">Active Balls: 0</span>
+                        </div>
+                    </div>
+
+                    <div class="plinko-container">
+                        <canvas id="plinkoCanvas" width="600" height="500"></canvas>
+                    </div>
+                </div>
+
+                <div class="sidebar">
+                    <div class="leaderboard">
+                        <h3>Lifetime Standings</h3>
+                        <div id="leaderboardList" class="leaderboard-list">
+                            <!-- Lifetime standings will be populated here -->
+                        </div>
+                    </div>
+
+                    <div class="recent-games">
+                        <h3>Recent Games</h3>
+                        <div id="recentGamesList" class="recent-games-list">
+                            <!-- Recent games will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

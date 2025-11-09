@@ -1,0 +1,15 @@
+{
+  "name": "plinkgo",
+  "version": "1.0.0",
+  "description": "PlinkGo - Multiplayer Plinko Game",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  },
+  "engines": {
+    "node": "18.x"
+  }
+}
